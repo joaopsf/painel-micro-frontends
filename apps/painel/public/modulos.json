@@ -1,0 +1,7 @@
+{
+  "relatorios": {
+    "nome": "modulo_relatorios",
+    "url": "modulo-relatorios/remoteEntry.js",
+    "exposto": "./montar"
+  }
+}

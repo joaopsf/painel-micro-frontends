@@ -1,0 +1,13 @@
+{
+  "name": "@painel/contrato",
+  "private": true,
+  "version": "2.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

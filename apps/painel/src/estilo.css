@@ -1,0 +1,192 @@
+/* Tokens do tema. Os que começam com --mf- fazem parte do contrato: o módulo remoto usa os mesmos nomes.
+   Os outros são só do painel. */
+:root,
+:root[data-tema='claro'] {
+  --mf-fundo: #f3f4f1;
+  --mf-superficie: #ffffff;
+  --mf-superficie-2: #eef0ea;
+  --mf-texto: #15181d;
+  --mf-texto-2: #545a63;
+  --mf-linha: #dfe1da;
+  --mf-destaque: #0b6e64;
+  --mf-destaque-texto: #ffffff;
+  --mf-ok: #1d7f45;
+  --mf-perigo: #c2410c;
+  --mf-raio: 12px;
+  --mf-fonte: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --linha-forte: #c3c7bd;
+  --destaque-suave: #e3f2ef;
+  --destaque-borda: #b7ddd6;
+  --perigo-suave: #fbe9e1;
+  --aviso: #b7791f;
+  --aviso-suave: #fbf0d9;
+  --react: #0a6c8f;
+  --react-suave: #e0f1f8;
+  --sombra: 0 10px 30px rgb(20 24 30 / 0.12), 0 2px 6px rgb(20 24 30 / 0.06);
+  --mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-tema='escuro'] {
+  --mf-fundo: #0e1215;
+  --mf-superficie: #161b20;
+  --mf-superficie-2: #1d2329;
+  --mf-texto: #e8ebee;
+  --mf-texto-2: #9aa4ae;
+  --mf-linha: #2a323a;
+  --mf-destaque: #3fd0bd;
+  --mf-destaque-texto: #04211e;
+  --mf-ok: #4ade80;
+  --mf-perigo: #fb8b5c;
+
+  --linha-forte: #3a444e;
+  --destaque-suave: #12302c;
+  --destaque-borda: #1f5a52;
+  --perigo-suave: #3a1f14;
+  --aviso: #f0b950;
+  --aviso-suave: #33290f;
+  --react: #61dafb;
+  --react-suave: #10303b;
+  --sombra: 0 12px 34px rgb(0 0 0 / 0.5);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  font: 16px/1.5 var(--mf-fonte);
+  color: var(--mf-texto);
+  background: var(--mf-fundo);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--mf-destaque);
+  outline-offset: 2px;
+}
+h1 {
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.conteudo {
+  width: min(1080px, 100%);
+  margin: 0 auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.botao {
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border-radius: 10px;
+  border: 1px solid var(--linha-forte);
+  background: var(--mf-superficie);
+  font-weight: 600;
+  font-size: 0.92rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.botao:hover {
+  border-color: var(--mf-destaque);
+  color: var(--mf-destaque);
+}
+.botao.primario {
+  background: var(--mf-destaque);
+  border-color: var(--mf-destaque);
+  color: var(--mf-destaque-texto);
+}
+.botao.primario:hover {
+  filter: brightness(1.08);
+  color: var(--mf-destaque-texto);
+}
+.botao.fino {
+  padding: 0 0.75rem;
+  font-size: 0.84rem;
+}
+.botao.quadrado {
+  width: 44px;
+  padding: 0;
+}
+.botao:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 720px) {
+  /* Texto do botão some em tela estreita, mas continua sendo o nome dele pro leitor de tela. */
+  .rotulo-encolhe {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .botao.fino {
+    min-width: 44px;
+    padding: 0 0.6rem;
+  }
+}
+
+.cartao {
+  background: var(--mf-superficie);
+  border: 1px solid var(--mf-linha);
+  border-radius: var(--mf-raio);
+  padding: 1.1rem 1.2rem;
+}
+.cabeca-pagina {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 1.1rem;
+}
+.cabeca-pagina p {
+  color: var(--mf-texto-2);
+  font-size: 0.92rem;
+  margin-top: 0.2rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

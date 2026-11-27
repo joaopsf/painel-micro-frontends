@@ -1,0 +1,30 @@
+{
+  "name": "painel-micro-frontends",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "workspaces": [
+    "packages/contrato",
+    "apps/modulo-relatorios",
+    "apps/painel"
+  ],
+  "scripts": {
+    "dev:modulo": "npm run dev -w @painel/modulo-relatorios",
+    "dev:painel": "npm run dev -w @painel/painel",
+    "build": "npm run build -w @painel/modulo-relatorios && npm run build -w @painel/painel && node scripts/montar-dist.mjs",
+    "preview": "vite preview --outDir dist --port 4173 --strictPort",
+    "test": "npm test --workspaces",
+    "typecheck": "npm run typecheck --workspaces",
+    "lint": "oxlint --deny-warnings",
+    "format": "prettier --write apps packages scripts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "jsdom": "^31.0.1",
+    "oxlint": "^1.95.0",
+    "prettier": "^3.10.1",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}
